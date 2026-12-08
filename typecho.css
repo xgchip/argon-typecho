@@ -53,6 +53,7 @@ html #navbar-main.navbar-main.headroom--not-top{background:rgba(var(--themecolor
 .shuoshuo-preview-container .shuoshuo-content p:last-child{margin-bottom:0}
 .shuoshuo-preview-meta{font-size:14px;color:#969baa;margin-top:10px;line-height:1.8}
 .post-full .post-header h1{font-size:26px;line-height:1.6;margin:0;color:var(--themecolor);font-weight:500}
+.post-full>.post-header .post-title::after{content:none}
 .post-full #post_content{font-size:var(--reading-size);line-height:1.95;overflow-wrap:anywhere}
 #post_content p{margin-bottom:1.25em}
 #post_content img{height:auto;max-width:100%;display:block;margin:20px auto;border-radius:4px;cursor:zoom-in}

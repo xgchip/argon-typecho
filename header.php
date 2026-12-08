@@ -8,7 +8,7 @@
 <script>try{var s=JSON.parse(localStorage.getItem('yunqiwu-argon')||'{}');if(s.dark===true||s.dark==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.classList.add('darkmode');if(s.color)document.documentElement.style.setProperty('--themecolor',s.color)}catch(e){}</script>
 <link rel="stylesheet" href="<?php echo argonEscape(argonAsset('assets/argon_css_merged.css')); ?>">
 <link rel="stylesheet" href="<?php echo argonEscape(argonAsset('style.css')); ?>">
-<link rel="stylesheet" href="<?php echo argonEscape(argonAsset('typecho.css')); ?>?v=20261208-3">
+<link rel="stylesheet" href="<?php echo argonEscape(argonAsset('typecho.css')); ?>?v=20261208-4">
 <?php $this->header('generator=&template=&pingback=&xmlrpc=&wlw='); ?>
 </head>
 <body class="<?php echo $this->is('index')?'home blog':'single'; ?> argon-typecho">

@@ -21,9 +21,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .argon-submenu a{display:block;padding:10px 20px;color:var(--themecolor);font-size:14px}
 .argon-dropdown:hover>.argon-submenu,.argon-dropdown:focus-within>.argon-submenu,.argon-dropdown.open>.argon-submenu{display:block}
 .nav-search-slot{position:relative;flex:none;margin-left:auto;min-width:44px;min-height:44px}
-.inline-search{display:flex;align-items:center;gap:0;min-width:0;margin:0;padding:0 4px;background:var(--color-foreground,#fff);color:var(--color-text,#525f7f);border:1px solid #8883;border-radius:6px;box-shadow:0 2px 8px #0001;animation:search-expand .2s ease-out;transform-origin:right center}
-.inline-search input{flex:1;min-width:0;width:0;min-height:38px;border:0;border-radius:5px;padding:8px;color:inherit;background:transparent;font:inherit;font-size:14px}
-.inline-search button{flex:none;display:grid;place-items:center;min-width:30px;min-height:38px;border:0;padding:4px;background:transparent;color:var(--themecolor);font-size:15px;cursor:pointer}
+.inline-search{display:flex;align-items:center;min-width:0;margin:0;padding:0;background:var(--color-foreground,#fff);color:var(--color-text,#525f7f);border:0;border-radius:6px;box-shadow:0 2px 6px #0002;animation:search-expand .2s ease-out;transform-origin:right center}
+.inline-search input{flex:1;min-width:0;width:0;min-height:48px;border:0;border-radius:6px;padding:12px;color:inherit;background:transparent;font:inherit;font-size:16px;line-height:1.5;box-shadow:none;outline:none}
+.inline-search input:focus-visible{outline:none}
+.inline-search input::placeholder{color:#adb5bd;opacity:1}
+.inline-search:focus-within{box-shadow:0 2px 8px #0002}
+.header-search input{min-height:40px;padding:8px 12px}
 .header-search{position:absolute;right:0;top:50%;transform:translateY(-50%);width:min(330px,calc(100vw - 90px));z-index:1300;animation-name:header-search-expand}
 .sidebar-search-form{width:100%;box-sizing:border-box;transform-origin:left center}
 .leftbar-search-button .sidebar-search{min-height:40px;margin:0;font-size:14px}

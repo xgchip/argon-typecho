@@ -45,7 +45,6 @@ function search(open,trigger){
  trigger.hidden=true;trigger.setAttribute('aria-expanded','true');form.hidden=false;form.querySelector('input')?.focus();
 }
 searchTriggers.forEach(button=>button.addEventListener('click',()=>search(true,button)));
-$$('[data-close-search]').forEach(button=>button.addEventListener('click',()=>closeSearch(button.closest('form'),true)));
 document.addEventListener('click',event=>{if(!event.target.closest('.inline-search,[data-search-target]'))search(false)});
 $('[data-toggle-categories]')?.addEventListener('click',e=>{const list=$('#sidebar-categories');list.hidden=!list.hidden;e.currentTarget.setAttribute('aria-expanded',String(!list.hidden))});
 const panel=$('#reading-settings'),gear=$('#fabtn_toggle_blog_settings_popup');

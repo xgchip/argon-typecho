@@ -8,7 +8,7 @@
 <script>try{var s=JSON.parse(localStorage.getItem('yunqiwu-argon')||'{}');if(s.dark===true||s.dark==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.classList.add('darkmode');if(s.color)document.documentElement.style.setProperty('--themecolor',s.color)}catch(e){}</script>
 <link rel="stylesheet" href="<?php echo argonEscape(argonAsset('assets/argon_css_merged.css')); ?>">
 <link rel="stylesheet" href="<?php echo argonEscape(argonAsset('style.css')); ?>">
-<link rel="stylesheet" href="<?php echo argonEscape(argonAsset('typecho.css')); ?>?v=20261208-2">
+<link rel="stylesheet" href="<?php echo argonEscape(argonAsset('typecho.css')); ?>?v=20261208-3">
 <?php $this->header('generator=&template=&pingback=&xmlrpc=&wlw='); ?>
 </head>
 <body class="<?php echo $this->is('index')?'home blog':'single'; ?> argon-typecho">
@@ -23,7 +23,7 @@
 <li class="nav-item"><a class="nav-link" href="<?php echo argonEscape(argonPageUrl(79)); ?>">归档</a></li>
 <li class="nav-item"><a class="nav-link" href="<?php echo argonEscape(argonPageUrl(2)); ?>">我是我</a></li>
 </ul></div>
-<div class="nav-search-slot"><button class="nav-search-toggle" aria-label="打开搜索" aria-controls="header-search" aria-expanded="false" data-search-target="header-search"><i class="fa fa-search" aria-hidden="true"></i></button><form id="header-search" class="inline-search header-search" role="search" method="get" autocomplete="off" action="<?php $this->options->siteUrl(); ?>" hidden><label class="sr-only" for="header-search-keyword">搜索关键字</label><input id="header-search-keyword" type="search" name="s" autocomplete="off" spellcheck="false" placeholder="搜索什么…" required><button type="submit" aria-label="搜索"><i class="fa fa-search" aria-hidden="true"></i></button><button type="button" data-close-search aria-label="关闭搜索">×</button></form></div>
+<div class="nav-search-slot"><button class="nav-search-toggle" aria-label="打开搜索" aria-controls="header-search" aria-expanded="false" data-search-target="header-search"><i class="fa fa-search" aria-hidden="true"></i></button><form id="header-search" class="inline-search header-search" role="search" method="get" autocomplete="off" action="<?php $this->options->siteUrl(); ?>" hidden><label class="sr-only" for="header-search-keyword">搜索关键字</label><input id="header-search-keyword" type="text" name="s" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="搜索什么…" required></form></div>
 
 </div></nav>
 <section id="banner" class="banner section section-lg section-shaped"><div class="shape shape-primary"><?php for($i=0;$i<9;$i++)echo '<span></span>'; ?></div><div id="banner_container" class="banner-container container text-center"><div class="banner-title text-white"><span class="banner-title-inner"><?php $this->options->title(); ?></span><span class="banner-subtitle d-block"><?php echo argonEscape($this->options->bannerSubtitle ?: '翻书卧看云生处，一卷南华一盏灯'); ?></span></div></div></section>

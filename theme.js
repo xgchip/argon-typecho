@@ -32,8 +32,17 @@ addEventListener('scroll',scrollState,{passive:true});scrollState();
 top?.addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'}));
 $('.mobile-menu-toggle')?.addEventListener('click',e=>{const open=nav.classList.toggle('menu-open');e.currentTarget.setAttribute('aria-expanded',String(open))});
 $$('.dropdown-toggle-button').forEach(b=>b.addEventListener('click',()=>{const open=b.parentElement.classList.toggle('open');b.setAttribute('aria-expanded',String(open))}));
-function search(open){const form=$('#site-search');if(!form)return;form.hidden=!open;$('.nav-search-toggle')?.setAttribute('aria-expanded',String(open));if(open)$('#search-keyword')?.focus()}
-$('.nav-search-toggle')?.addEventListener('click',()=>search($('#site-search').hidden));$('.sidebar-search')?.addEventListener('click',()=>search(true));$('[data-close-search]')?.addEventListener('click',()=>search(false));
+const searchDialog=$('#search-dialog'),searchTriggers=$$('.nav-search-toggle,.sidebar-search');
+function searchState(open){searchTriggers.forEach(button=>button.setAttribute('aria-expanded',String(open)))}
+function search(open){
+ if(!searchDialog)return;
+ if(open){if(!searchDialog.open)searchDialog.showModal();searchState(true);$('#search-keyword')?.focus()}
+ else if(searchDialog.open)searchDialog.close();
+}
+searchTriggers.forEach(button=>button.addEventListener('click',()=>search(true)));
+$('[data-close-search]')?.addEventListener('click',()=>search(false));
+searchDialog?.addEventListener('close',()=>searchState(false));
+searchDialog?.addEventListener('click',event=>{if(event.target!==searchDialog)return;const box=searchDialog.getBoundingClientRect();if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)search(false)});
 $('[data-toggle-categories]')?.addEventListener('click',e=>{const list=$('#sidebar-categories');list.hidden=!list.hidden;e.currentTarget.setAttribute('aria-expanded',String(!list.hidden))});
 const panel=$('#reading-settings'),gear=$('#fabtn_toggle_blog_settings_popup');
 function reading(open){panel.hidden=!open;gear.setAttribute('aria-expanded',String(open));if(open)panel.querySelector('button')?.focus()}

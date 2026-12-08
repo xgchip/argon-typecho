@@ -32,17 +32,21 @@ addEventListener('scroll',scrollState,{passive:true});scrollState();
 top?.addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'}));
 $('.mobile-menu-toggle')?.addEventListener('click',e=>{const open=nav.classList.toggle('menu-open');e.currentTarget.setAttribute('aria-expanded',String(open))});
 $$('.dropdown-toggle-button').forEach(b=>b.addEventListener('click',()=>{const open=b.parentElement.classList.toggle('open');b.setAttribute('aria-expanded',String(open))}));
-const searchDialog=$('#search-dialog'),searchTriggers=$$('.nav-search-toggle,.sidebar-search');
-function searchState(open){searchTriggers.forEach(button=>button.setAttribute('aria-expanded',String(open)))}
-function search(open){
- if(!searchDialog)return;
- if(open){if(!searchDialog.open)searchDialog.showModal();searchState(true);$('#search-keyword')?.focus()}
- else if(searchDialog.open)searchDialog.close();
+const searchTriggers=$$('[data-search-target]');
+function closeSearch(form,restoreFocus=false){
+ if(!form||form.hidden)return;
+ form.hidden=true;const trigger=searchTriggers.find(button=>button.dataset.searchTarget===form.id);
+ if(trigger){trigger.hidden=false;trigger.setAttribute('aria-expanded','false');if(restoreFocus)trigger.focus()}
 }
-searchTriggers.forEach(button=>button.addEventListener('click',()=>search(true)));
-$('[data-close-search]')?.addEventListener('click',()=>search(false));
-searchDialog?.addEventListener('close',()=>searchState(false));
-searchDialog?.addEventListener('click',event=>{if(event.target!==searchDialog)return;const box=searchDialog.getBoundingClientRect();if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)search(false)});
+function search(open,trigger){
+ if(!open){$$('.inline-search').forEach(form=>closeSearch(form,form.contains(document.activeElement)));return}
+ const form=document.getElementById(trigger.dataset.searchTarget);if(!form)return;
+ $$('.inline-search').forEach(other=>{if(other!==form)closeSearch(other)});
+ trigger.hidden=true;trigger.setAttribute('aria-expanded','true');form.hidden=false;form.querySelector('input')?.focus();
+}
+searchTriggers.forEach(button=>button.addEventListener('click',()=>search(true,button)));
+$$('[data-close-search]').forEach(button=>button.addEventListener('click',()=>closeSearch(button.closest('form'),true)));
+document.addEventListener('click',event=>{if(!event.target.closest('.inline-search,[data-search-target]'))search(false)});
 $('[data-toggle-categories]')?.addEventListener('click',e=>{const list=$('#sidebar-categories');list.hidden=!list.hidden;e.currentTarget.setAttribute('aria-expanded',String(!list.hidden))});
 const panel=$('#reading-settings'),gear=$('#fabtn_toggle_blog_settings_popup');
 function reading(open){panel.hidden=!open;gear.setAttribute('aria-expanded',String(open));if(open)panel.querySelector('button')?.focus()}
